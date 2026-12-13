@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio di informatica – attività interattive</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/stile.css">
+<style>
+.filtri{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.filtri input{flex:1 1 220px}
+#elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:14px;padding:16px;border-top:6px solid var(--blue);text-decoration:none;color:var(--ink)}
+.card:hover{outline:2px solid var(--blue)}
+.card h2{margin:0;font-size:22px;line-height:1.15}
+.card p{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);margin-right:4px}
+.meta{font-size:14px;color:light-dark(#555,#aab)}
+#vuoto{display:none}
+</style>
+</head>
+<body>
+<header class="sito"><h1>Laboratorio di informatica</h1><p>Giochi e attività interattive per le lezioni. Si aprono dal browser, senza account.</p></header>
+<main>
+<div class="filtri" id="filtri"><input id="cerca" type="search" placeholder="Cerca un'attività" aria-label="Cerca un'attività"></div>
+<div id="elenco" aria-live="polite"></div>
+<p id="vuoto" class="box">Nessuna attività corrisponde alla ricerca.</p>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let dati=[],arg='Tutti',testo='';
+const elenco=document.getElementById('elenco'),filtri=document.getElementById('filtri');
+function mostra(){
+ const t=testo.toLowerCase();
+ const v=dati.filter(a=>(arg==='Tutti'||a.argomento===arg)&&(!t||[a.titolo,a.descrizione,a.lezione,(a.classi||[]).join(' ')].join(' ').toLowerCase().includes(t)));
+ elenco.innerHTML=v.map(a=>'<a class="card" href="'+esc(a.percorso)+'"><div><span class="tag">'+esc(a.argomento)+'</span>'+(a.classi||[]).map(c=>'<span class="tag">'+esc(c)+'</span>').join('')+'</div><h2>'+esc(a.titolo)+'</h2><p>'+esc(a.descrizione)+'</p><p class="meta">'+esc(a.lezione)+' · '+esc(a.durata)+'</p></a>').join('');
+ document.getElementById('vuoto').style.display=v.length?'none':'block'}
+function bottoni(){
+ const args=['Tutti',...new Set(dati.map(a=>a.argomento))];
+ filtri.querySelectorAll('button').forEach(b=>b.remove());
+ args.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',x===arg);b.addEventListener('click',()=>{arg=x;bottoni();mostra()});filtri.appendChild(b)})}
+document.getElementById('cerca').addEventListener('input',e=>{testo=e.target.value;mostra()});
+fetch('attivita.json').then(r=>r.json()).then(d=>{dati=d;bottoni();mostra()}).catch(()=>{elenco.innerHTML='<p class="box">Non riesco a leggere l\'elenco delle attività (attivita.json).</p>'});
+}
+</script>
+</body>
+</html>

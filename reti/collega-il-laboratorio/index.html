@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collega il laboratorio</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#f2f4f7,#1a1f27);--line:light-dark(#d7dce3,#2c333d);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.05;font-weight:800}
+#stars{font-size:18px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-bottom:4px solid var(--amber)}
+nav button{padding:8px 12px}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav button .ok{color:var(--green)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:20px;max-width:1240px;margin:auto}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+#task h2{font-size:26px;line-height:1.1;margin:0 0 8px}
+#task p{margin:0 0 12px}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.big{font-size:44px;font-weight:800;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+input{font:inherit;font-size:16px;width:90px;padding:9px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#msg{font-weight:600;min-height:3em}
+#msg.good{color:var(--green)}#msg.bad{color:var(--red)}
+#stage{background:var(--soft);border-radius:16px;position:relative}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.cable{stroke:var(--ink);stroke-width:5;stroke-linecap:round;cursor:pointer}
+.cable.cut{stroke:var(--red);stroke-dasharray:8 8}
+.hit{stroke:transparent;stroke-width:22;cursor:pointer}
+.node rect{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.node.sel rect{stroke:var(--blue);stroke-width:6}
+.node.iso rect{fill:#ffd8d6;stroke:var(--red)}
+.node.off rect{fill:#999;stroke:#555}
+.node text{font:700 16px Figtree,sans-serif;fill:var(--ink)}
+.node.iso text,.node.off text{fill:#111}
+.node{cursor:pointer}
+#hint{padding:8px 14px;font-size:14px;color:light-dark(#555,#aab)}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:15px}
+</style>
+<header><a href="../../" style="color:#fff;font-weight:600;text-decoration:none">← Tutte le attività</a><h1>Collega il laboratorio</h1><div id="stars">Stelle: 0 / 15</div></header>
+<nav id="tabs" aria-label="Sfide"></nav>
+<main>
+<section id="task"></section>
+<section id="stage"><svg id="net" viewBox="0 0 640 480" role="img" aria-label="Rete da costruire"></svg><div id="hint">Clicca un PC e poi un altro per collegarli con un cavo. Clicca un cavo per toglierlo.</div></section>
+</main>
+<script>
+{
+const S=[
+{t:"1. Tutti con tutti",n:4,sw:false,
+ d:"Avete 4 PC. Collegate <b>ogni PC con tutti gli altri</b>, con un cavo diretto per ogni coppia.",
+ q:null},
+{t:"2. E con 6 PC?",n:6,sw:false,
+ d:"Prima prevedete: quanti cavi servono per collegare <b>6 PC ognuno con tutti</b>? Scrivete il numero e controllate. Poi provate a indovinare per 25 PC, come in un laboratorio vero.",
+ q:"pred"},
+{t:"3. Meno cavi possibile",n:6,sw:false,
+ d:"I cavi costano. Collegate i 6 PC in modo che <b>ognuno possa comunicare con tutti</b> (anche passando da altri PC) usando <b>il minor numero di cavi</b>.",
+ q:null},
+{t:"4. Arrivano i guasti",n:6,sw:false,keep:true,
+ d:"Usate la rete della sfida 3. Simulate un guasto e contate chi resta isolato. Poi provate gli stessi guasti sulla maglia completa.",
+ q:"fail"},
+{t:"5. Arriva lo switch",n:6,sw:true,
+ d:"Ora avete uno <b>switch</b> al centro: una scatola con tante prese. Collegate <b>ogni PC solo allo switch</b>. Poi simulate i guasti.",
+ q:"fail"}];
+let cur=0,nodes=[],edges=[],sel=null,failed=null,cutEdge=null,stars=[0,0,0,0,0],saved3=null;
+const svg=document.getElementById('net'),task=document.getElementById('task'),tabs=document.getElementById('tabs');
+const NS='http://www.w3.org/2000/svg';
+function layout(n,sw){const a=[];for(let i=0;i<n;i++){const ang=-Math.PI/2+i*2*Math.PI/n;a.push({id:'PC'+(i+1),x:320+190*Math.cos(ang),y:240+180*Math.sin(ang)})}if(sw)a.push({id:'Switch',x:320,y:240,sw:true});return a}
+const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function has(a,b){return edges.some(e=>key(e[0],e[1])===key(a,b))}
+function comps(skipNode,skipEdge){const ids=nodes.map(n=>n.id).filter(i=>i!==skipNode);const adj={};ids.forEach(i=>adj[i]=[]);edges.forEach(e=>{if(skipEdge&&key(e[0],e[1])===skipEdge)return;if(adj[e[0]]&&adj[e[1]]){adj[e[0]].push(e[1]);adj[e[1]].push(e[0])}});const seen={},out=[];ids.forEach(s=>{if(seen[s])return;const c=[],st=[s];seen[s]=1;while(st.length){const v=st.pop();c.push(v);adj[v].forEach(w=>{if(!seen[w]){seen[w]=1;st.push(w)}})}out.push(c)});return out}
+function isolated(){if(failed===null&&cutEdge===null)return [];const c=comps(failed,cutEdge).map(x=>x.filter(i=>i.startsWith('PC')));const pcs=c.flat();const big=Math.max(0,...c.map(x=>x.length));if(big<=1)return pcs;const main=c.find(x=>x.length===big);return pcs.filter(p=>!main.includes(p))}
+function draw(){svg.innerHTML='';const iso=isolated();
+ edges.forEach(e=>{const a=nodes.find(n=>n.id===e[0]),b=nodes.find(n=>n.id===e[1]);const cut=cutEdge===key(e[0],e[1]);
+  [['hit'],['cable'+(cut?' cut':'')]].forEach(([c])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('class',c);l.addEventListener('click',()=>removeEdge(e));svg.appendChild(l)})});
+ nodes.forEach(n=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','node'+(sel===n.id?' sel':'')+(iso.includes(n.id)?' iso':'')+(failed===n.id?' off':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.id);
+  const w=n.sw?110:76,h=n.sw?46:56;const r=document.createElementNS(NS,'rect');r.setAttribute('x',n.x-w/2);r.setAttribute('y',n.y-h/2);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',n.sw?8:10);g.appendChild(r);
+  if(n.sw){for(let i=0;i<6;i++){const p=document.createElementNS(NS,'rect');p.setAttribute('x',n.x-45+i*15);p.setAttribute('y',n.y+6);p.setAttribute('width',10);p.setAttribute('height',8);p.setAttribute('style','fill:var(--amber);stroke:none');g.appendChild(p)}}
+  else{const s=document.createElementNS(NS,'rect');s.setAttribute('x',n.x-24);s.setAttribute('y',n.y-22);s.setAttribute('width',48);s.setAttribute('height',24);s.setAttribute('rx',3);s.setAttribute('style','fill:var(--blue);stroke:none;opacity:.85');g.appendChild(s)}
+  const t=document.createElementNS(NS,'text');t.setAttribute('x',n.x);t.setAttribute('y',n.sw?n.y-4:n.y+20);t.setAttribute('text-anchor','middle');t.textContent=n.id;g.appendChild(t);
+  g.addEventListener('click',()=>pick(n.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(n.id)}});svg.appendChild(g)});
+ const cnt=document.getElementById('cnt');if(cnt)cnt.textContent=edges.length;
+ const iv=document.getElementById('isoN');if(iv)iv.textContent=(failed===null&&cutEdge===null)?'–':iso.length;}
+function pick(id){if(failed!==null||cutEdge!==null){resetFail()}
+ if(sel===null){sel=id}else if(sel===id){sel=null}else{
+  if(S[cur].sw&&sel!=='Switch'&&id!=='Switch'){say('Con lo switch ogni PC si collega solo allo switch.','bad');sel=null;draw();return}
+  if(!has(sel,id))edges.push([sel,id]);sel=null;check()}
+ draw()}
+function removeEdge(e){if(failed!==null||cutEdge!==null)return;edges=edges.filter(x=>x!==e);check();draw()}
+function say(t,c){const m=document.getElementById('msg');if(m){m.textContent=t;m.className=c||''}}
+function give(k){if(k>stars[cur]){stars[cur]=k;renderTabs()}document.getElementById('stars').textContent='Stelle: '+stars.reduce((a,b)=>a+b,0)+' / 15'}
+function connectedAll(){const c=comps(null,null);return c.length===1}
+function check(){const s=S[cur],n=s.n,full=n*(n-1)/2;
+ if(cur===0){if(edges.length===full){say('Fatto! Ogni PC è collegato con tutti: è una maglia completa. Cavi usati: '+full+'.','good');give(3)}else say('Coppie collegate: '+edges.length+' su '+full+'. Continuate.')}
+ if(cur===1){if(edges.length===full){say('Maglia completa con 6 PC: '+full+' cavi. Avevate previsto giusto?','good');give(Math.max(stars[1],2))}}
+ if(cur===2){if(connectedAll()){if(edges.length===n-1){say('Perfetto: tutti comunicano con soli '+(n-1)+' cavi. Meno di così è impossibile!','good');give(3);saved3=edges.slice()}else{say('Tutti comunicano, ma con '+edges.length+' cavi. Si può fare con meno?','bad');give(1);saved3=edges.slice()}}else say('Cavi: '+edges.length+'. Non tutti i PC si raggiungono ancora.')}
+ if(cur===4){const pcs=nodes.filter(x=>!x.sw).length;if(edges.length===pcs&&connectedAll()){say('Rete a stella completata: '+pcs+' cavi, uno per PC. Ora simulate i guasti.','good');give(Math.max(stars[4],2))}}}
+function resetFail(){failed=null;cutEdge=null}
+function cutRandom(){resetFail();if(!edges.length){say('Prima costruite la rete.','bad');return}const e=edges[Math.floor(Math.random()*edges.length)];cutEdge=key(e[0],e[1]);after('Tagliato il cavo '+e[0]+' – '+e[1]+'.')}
+function killHub(){resetFail();if(!edges.length){say('Prima costruite la rete.','bad');return}const deg={};edges.forEach(e=>{deg[e[0]]=(deg[e[0]]||0)+1;deg[e[1]]=(deg[e[1]]||0)+1});let best=null;Object.keys(deg).forEach(k=>{if(best===null||deg[k]>deg[best])best=k});failed=best;after('Spento '+best+', il dispositivo con più cavi ('+deg[best]+').')}
+function after(t){draw();const iso=isolated();say(t+' Isolati: '+iso.length+(iso.length?' ('+iso.join(', ')+')':'')+'.',iso.length?'bad':'good');
+ if(cur===3)give(edges.length===15?3:2);if(cur===4&&failed==='Switch')give(3)}
+function full(){edges=[];const pc=nodes.filter(n=>!n.sw);for(let i=0;i<pc.length;i++)for(let j=i+1;j<pc.length;j++)edges.push([pc[i].id,pc[j].id]);resetFail();check();draw()}
+function load(i){cur=i;const s=S[i];nodes=layout(s.n,s.sw);edges=[];sel=null;resetFail();
+ if(s.keep&&saved3)edges=saved3.slice();
+ let h='<h2>'+s.t+'</h2><p>'+s.d+'</p><div class="box"><div class="row"><span>Cavi usati</span></div><div class="big" id="cnt">0</div></div>';
+ if(s.q==='pred')h+='<div class="box"><div class="row"><label for="p6">Previsione per 6 PC</label><input id="p6" type="number" inputmode="numeric"><button id="c6">Controlla</button></div><div class="row"><label for="p25">E per 25 PC?</label><input id="p25" type="number" inputmode="numeric"><button id="c25">Controlla</button></div><div class="row"><button id="fill">Mostra la maglia completa</button></div></div>';
+ if(s.q==='fail')h+='<div class="box"><div class="row"><button class="main" id="cut">Taglia un cavo a caso</button><button class="main" id="kill">Spegni il dispositivo con più cavi</button><button id="fix">Ripara</button></div><div class="row"><span>PC isolati:</span> <b id="isoN">–</b></div>'+(i===3?'<div class="row"><button id="fill">Confronta: maglia completa</button><button id="back">Torna alla rete della sfida 3</button></div>':'')+'</div>';
+ h+='<p id="msg" aria-live="polite"></p>';
+ if(i===4)h+='<details class="box"><summary><b>Che cosa avete scoperto? (aprite alla fine)</b></summary><table><tr><th>Rete</th><th>Cavi (6 PC)</th><th>Se si rompe un cavo</th></tr><tr><td>Maglia completa</td><td>15</td><td>Nessuno isolato</td></tr><tr><td>Meno cavi possibile</td><td>5</td><td>Qualcuno resta isolato</td></tr><tr><td>Stella con switch</td><td>6</td><td>Solo un PC isolato; se si spegne lo switch, tutti</td></tr></table></details>';
+ task.innerHTML=h;
+ const on=(id,f)=>{const b=document.getElementById(id);if(b)b.addEventListener('click',f)};
+ on('c6',()=>{const v=+document.getElementById('p6').value;if(v===15){say('Giusto: 15 cavi. Ogni PC ne ha 5, ma ogni cavo unisce due PC: 6 × 5 : 2 = 15.','good');give(Math.max(stars[1],2))}else say('Non ancora. Ogni PC si collega agli altri 5... ma ogni cavo serve due PC.','bad')});
+ on('c25',()=>{const v=+document.getElementById('p25').value;if(v===300){say('Esatto: 25 × 24 : 2 = 300 cavi! Per questo nessun laboratorio è fatto così.','good');give(3)}else say('Usate lo stesso ragionamento: n × (n − 1) : 2.','bad')});
+ on('fill',full);on('cut',cutRandom);on('kill',killHub);on('fix',()=>{resetFail();say('Rete riparata.');draw()});
+ on('back',()=>{edges=saved3?saved3.slice():[];resetFail();say(saved3?'Ecco la vostra rete della sfida 3.':'Costruite prima la rete nella sfida 3.');draw()});
+ if(s.keep&&!saved3)say('Costruite prima la rete nella sfida 3, oppure costruitela qui.','bad');
+ renderTabs();draw()}
+function renderTabs(){tabs.innerHTML=S.map((s,i)=>'<button data-i="'+i+'" aria-current="'+(i===cur)+'">'+s.t+(stars[i]?' <span class="ok">'+'★'.repeat(stars[i])+'</span>':'')+'</button>').join('');tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>load(+b.dataset.i)))}
+load(0);
+}
+</script>
+</body>
+</html>

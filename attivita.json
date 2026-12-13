@@ -1,0 +1,12 @@
+[
+  {
+    "titolo": "Collega il laboratorio",
+    "percorso": "reti/collega-il-laboratorio/",
+    "argomento": "Reti",
+    "classi": ["Prime"],
+    "lezione": "Reti, Lezione 2: Costruire una rete",
+    "durata": "15 minuti",
+    "descrizione": "Collegate i PC con un clic: quanti cavi servono, quale rete resiste ai guasti, a che cosa serve lo switch. Cinque sfide, fino a 15 stelle.",
+    "aggiornato": "2026-12"
+  }
+]
