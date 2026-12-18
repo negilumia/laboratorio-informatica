@@ -39,7 +39,7 @@ Per caricare i file da GitHub: apri la cartella giusta → «Add file» → «Up
 
 ## Pubblicazione
 
-Settings → Pages → «Deploy from a branch» → branch `main`, cartella `/ (root)`. Indirizzo del sito: `https://NOMEUTENTE.github.io/NOME-REPOSITORY/`. Ogni modifica è online dopo uno o due minuti.
+Indirizzo del sito: `https://negilumia.github.io/laboratorio-informatica`. Ogni modifica è online dopo uno o due minuti.
 
 ## Regole
 
