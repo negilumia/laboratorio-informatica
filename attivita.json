@@ -9,4 +9,14 @@
     "descrizione": "Collegate i PC con un clic: quanti cavi servono, quale rete resiste ai guasti, a che cosa serve lo switch. Cinque sfide, fino a 15 stelle.",
     "aggiornato": "2026-12"
   }
+  {
+  "titolo": "Laboratorio di database",
+  "percorso": "database/laboratorio-database/",
+  "argomento": "Database",
+  "classi": ["Terze"],
+  "lezione": "Database, 12 lezioni",
+  "durata": "tutto il percorso",
+  "descrizione": "Dal primo archivio alle domande in SQL: giochi, editor E/R, ricerche, indagine finale e un DBMS nel browser per creare il proprio database.",
+  "aggiornato": "2026-12"
+}
 ]
