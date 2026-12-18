@@ -1,0 +1,31 @@
+COME AGGIUNGERE IL LABORATORIO AL SITO
+
+1. Carica la cartella "database" nel repository del sito (accanto a "reti").
+2. Apri attivita.json e aggiungi questa voce, separata dalla precedente con una virgola:
+
+{
+  "titolo": "Laboratorio di database",
+  "percorso": "database/laboratorio-database/",
+  "argomento": "Database",
+  "classi": ["Terze"],
+  "lezione": "Database, 12 lezioni",
+  "durata": "tutto il percorso",
+  "descrizione": "Dal primo archivio alle domande in SQL: giochi, editor E/R, ricerche, indagine finale e un DBMS nel browser per creare il proprio database.",
+  "aggiornato": "2026-12"
+}
+
+3. Per aprire una lezione precisa da Classroom aggiungi #l e il numero in fondo all'indirizzo:
+   .../database/laboratorio-database/#l2   (Lezione 2)
+   .../database/laboratorio-database/#squadre   (sfida alla LIM)
+
+   .../database/laboratorio-database/#database   (Il mio database)
+   .../database/laboratorio-database/#risultati  (I miei risultati)
+
+4. Per ricevere i risultati nel Foglio Google: segui le istruzioni in cima a Codice.gs,
+   poi incolla l'indirizzo in impostazioni.js. Quando in futuro aggiorni il laboratorio,
+   NON sovrascrivere impostazioni.js, altrimenti l'indirizzo si perde.
+   Nel README del sito aggiorna la regola sui dati: le attività non inviano nulla,
+   tranne i risultati che lo studente sceglie di consegnare con il suo account della scuola.
+
+Tutti i file della cartella laboratorio-database devono restare insieme:
+index.html (con il carattere OpenDyslexic già dentro), sql-asm.js (motore) e impostazioni.js.
