@@ -18,5 +18,15 @@
   "durata": "tutto il percorso",
   "descrizione": "Dal primo archivio alle domande in SQL: giochi, editor E/R, ricerche, indagine finale e un DBMS nel browser per creare il proprio database.",
   "aggiornato": "2026-12"
-}
+ },
+  {
+  "titolo": "Babbo Natale è offline",
+  "percorso": "ripasso/babbo-natale-offline/",
+  "argomento": "Ripasso",
+  "classi": ["Prime"],
+  "lezione": "Ripasso di Natale: hardware, software, reti, licenze",
+  "durata": "40–50 minuti",
+  "descrizione": "Escape room a squadre: 15 enigmi, uno alla volta, per riaccendere il Polo Nord.",
+  "aggiornato": "2026-12"
+},
 ]
