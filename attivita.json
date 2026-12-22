@@ -1,32 +1,50 @@
 [
   {
+    "titolo": "Babbo Natale è offline",
+    "percorso": "ripasso/babbo-natale-offline/",
+    "argomento": "Ripasso",
+    "classi": [
+      "Prime"
+    ],
+    "lezione": "Ripasso di Natale: hardware, software, reti, licenze",
+    "durata": "40–50 minuti",
+    "descrizione": "Escape room a squadre: 15 enigmi, uno alla volta, per riaccendere il Polo Nord.",
+    "aggiornato": "2026-12"
+  },
+  {
     "titolo": "Collega il laboratorio",
     "percorso": "reti/collega-il-laboratorio/",
     "argomento": "Reti",
-    "classi": ["Prime"],
+    "classi": [
+      "Prime"
+    ],
     "lezione": "Reti, Lezione 2: Costruire una rete",
     "durata": "15 minuti",
     "descrizione": "Collegate i PC con un clic: quanti cavi servono, quale rete resiste ai guasti, a che cosa serve lo switch. Cinque sfide, fino a 15 stelle.",
     "aggiornato": "2026-12"
   },
   {
-  "titolo": "Laboratorio di database",
-  "percorso": "database/laboratorio-database/",
-  "argomento": "Database",
-  "classi": ["Terze"],
-  "lezione": "Database, 12 lezioni",
-  "durata": "tutto il percorso",
-  "descrizione": "Dal primo archivio alle domande in SQL: giochi, editor E/R, ricerche, indagine finale e un DBMS nel browser per creare il proprio database.",
-  "aggiornato": "2026-12"
- },
+    "titolo": "Ingorghi in rete",
+    "percorso": "reti/ingorghi-in-rete/",
+    "argomento": "Reti",
+    "classi": [
+      "Prime"
+    ],
+    "lezione": "Reti, Lezione 4: La strada dei pacchetti",
+    "durata": "15 minuti",
+    "descrizione": "Guida i pacchetti dal tuo PC al server: la strada più corta, un cavo rotto, l’ora di punta, la tabella di un router e uno stallo da sbloccare. Cinque sfide, fino a 15 stelle.",
+    "aggiornato": "2026-12"
+  },
   {
-  "titolo": "Babbo Natale è offline",
-  "percorso": "ripasso/babbo-natale-offline/",
-  "argomento": "Ripasso",
-  "classi": ["Prime"],
-  "lezione": "Ripasso di Natale: hardware, software, reti, licenze",
-  "durata": "40–50 minuti",
-  "descrizione": "Escape room a squadre: 15 enigmi, uno alla volta, per riaccendere il Polo Nord.",
-  "aggiornato": "2026-12"
-},
+    "titolo": "Il gioco di Internet",
+    "percorso": "reti/il-gioco-di-internet/",
+    "argomento": "Reti",
+    "classi": [
+      "Prime"
+    ],
+    "lezione": "Reti, Lezione 3: Come viaggiano i messaggi",
+    "durata": "15 minuti",
+    "descrizione": "Spedisci un messaggio di 4 parole come fa Internet: cerca l’IP nel DNS, prepara i pacchetti, scegli Wi-Fi, cavo o fibra e rimetti in ordine i pacchetti arrivati. Cinque sfide, fino a 15 stelle.",
+    "aggiornato": "2026-12"
+  }
 ]
