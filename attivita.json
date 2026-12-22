@@ -24,27 +24,15 @@
     "aggiornato": "2026-12"
   },
   {
-    "titolo": "Ingorghi in rete",
-    "percorso": "reti/ingorghi-in-rete/",
-    "argomento": "Reti",
+    "titolo": "Laboratorio di database",
+    "percorso": "database/laboratorio-database/",
+    "argomento": "Database",
     "classi": [
-      "Prime"
+      "Terze"
     ],
-    "lezione": "Reti, Lezione 4: La strada dei pacchetti",
-    "durata": "15 minuti",
-    "descrizione": "Guida i pacchetti dal tuo PC al server: la strada più corta, un cavo rotto, l’ora di punta, la tabella di un router e uno stallo da sbloccare. Cinque sfide, fino a 15 stelle.",
-    "aggiornato": "2026-12"
-  },
-  {
-    "titolo": "Il gioco di Internet",
-    "percorso": "reti/il-gioco-di-internet/",
-    "argomento": "Reti",
-    "classi": [
-      "Prime"
-    ],
-    "lezione": "Reti, Lezione 3: Come viaggiano i messaggi",
-    "durata": "15 minuti",
-    "descrizione": "Spedisci un messaggio di 4 parole come fa Internet: cerca l’IP nel DNS, prepara i pacchetti, scegli Wi-Fi, cavo o fibra e rimetti in ordine i pacchetti arrivati. Cinque sfide, fino a 15 stelle.",
+    "lezione": "Dal dato all'archivio fino alle tabelle",
+    "durata": "Più lezioni",
+    "descrizione": "Percorso interattivo a lezioni: archivi, chiavi, entità e attributi, associazioni, schema E/R e tabelle, con esercizi e controlli.",
     "aggiornato": "2026-12"
   }
 ]
