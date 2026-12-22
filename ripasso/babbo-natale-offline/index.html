@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babbo Natale è offline</title>
+<meta name="claude:search" content="Escape room digitale di Natale per le classi prime di informatica: quindici enigmi, uno per schermata, su hardware, software, reti e licenze per rimettere in rete il Polo Nord. Una scena notturna con la casa di Babbo Natale si accende passo dopo passo fino al decollo della slitta.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2a22;--deep:#071a15;--ink:#f4f7f2;--red:#e23b3b;--gold:#ffd166;--snow:#e8f4ff;--soft:#12392e;--line:#2b5e4f;--ok:#5fd38d;--mute:#a8d5c2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Figtree,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:17px}
+button{cursor:pointer;min-height:46px;border-radius:12px;border:0;padding:10px 18px;font-weight:800;background:var(--red);color:#fff}
+button.sec{background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+input,select{min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px max(16px,3vw);background:var(--deep);border-bottom:2px solid var(--line)}
+.top a{color:var(--snow);font-weight:600}
+.top h1{font-size:clamp(20px,3vw,28px);color:var(--snow)}
+.crono{font:700 24px Fredoka,sans-serif;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:2px 12px;min-width:96px;text-align:center}
+.wrap{max-width:1180px;margin:auto;padding:18px max(16px,3vw) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.scena{position:sticky;top:12px;background:linear-gradient(#06140f,#0f3a2e);border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+@media(max-width:820px){.scena{position:relative;top:0}}
+.scena svg{display:block;width:100%;height:auto}
+.elfo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:rgba(7,26,21,.85)}
+.elfo p{margin:0;background:var(--snow);color:#0c2a22;border-radius:14px;padding:10px 14px;font-weight:600;position:relative}
+.elfo p::before{content:"";position:absolute;left:-8px;top:18px;border:8px solid transparent;border-left:0;border-right-color:var(--snow)}
+.stelle{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.stelle i{width:22px;height:22px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#2b5e4f}
+.stelle i.on{background:var(--gold)}
+.stelle i.cur{background:var(--snow)}
+.carta{background:var(--soft);border:2px solid var(--line);border-radius:20px;padding:20px}
+.carta.scuoti{animation:scuoti .4s}
+@keyframes scuoti{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cap{font-size:15px;font-weight:700;color:var(--mute)}
+.carta h2{font-size:clamp(24px,3vw,32px);color:var(--gold);margin:4px 0 10px}
+.carta .q{font-size:18px}
+.ops{display:grid;gap:10px;margin-top:12px}
+.ops button{text-align:left;background:var(--deep);border:2px solid var(--line);color:var(--ink);font-weight:600}
+.ops button.no{border-color:var(--red);background:#5a1d22}
+.ops button.si{border-color:var(--ok);background:#1f6b45}
+.mono{font-family:ui-monospace,Consolas,monospace!important;font-weight:700}
+.riga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.riga input{flex:1 1 200px}
+.cls{display:grid;gap:8px;margin-top:12px}
+.cls div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;background:var(--deep);border-radius:12px;padding:8px 12px}
+.cls div.no{outline:2px solid var(--red)}
+.ord{display:grid;gap:8px;margin-top:12px}
+.ord button{text-align:left;background:var(--deep);border:2px solid var(--line);color:var(--ink);font-weight:600}
+.ord button b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0c2a22;margin-right:8px}
+.bit{font:700 clamp(18px,2.6vw,24px)/1.5 ui-monospace,Consolas,monospace;background:var(--deep);border-radius:12px;padding:10px 14px;overflow-wrap:anywhere;margin-top:10px}
+.tab5{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:4px;font:600 14px ui-monospace,Consolas,monospace;margin-top:8px}
+.tab5 span{background:var(--deep);border-radius:6px;padding:3px 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:300px;margin-top:10px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--deep)}
+.pacchi{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pacco{background:var(--gold);color:#3b2416;border-radius:10px;padding:8px 10px;font-weight:800;text-align:center;min-width:70px;box-shadow:0 4px 0 #b58a1e}
+.pacco b{display:block;font:700 28px Fredoka,sans-serif}
+.pacco small{display:block;font-size:12px}
+.fb{font-weight:800;margin:14px 0 0;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.ko{color:#ff9b9b}
+.aiuto{margin-top:10px;font-size:15px;color:#cfe8dd;background:var(--deep);border-radius:10px;padding:8px 12px}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#avanti[hidden],.aiuto[hidden]{display:none}
+.inizio,.fine{text-align:center}
+.inizio p,.fine p{font-size:19px}
+.fine .t{font:700 48px Fredoka,sans-serif;color:var(--gold);margin:6px 0}
+.nota{font-size:14px;color:var(--mute);margin-top:18px}
+/* scena */
+.acc{opacity:0;transition:opacity .8s}
+.acc.on{opacity:1}
+.pop.on{animation:pop .7s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{transform-box:fill-box;transform-origin:center}
+#slitta{transition:transform 3.5s cubic-bezier(.5,0,.3,1)}
+#slitta.vola{transform:translate(-520px,-150px)}
+.neve i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:cade linear infinite}
+@keyframes cade{to{transform:translateY(560px)}}
+</style>
+<header class="top"><a href="../../" id="torna">← Tutte le attività</a><h1>Babbo Natale è offline</h1><span class="crono" id="crono" aria-label="Tempo">00:00</span></header>
+<div class="wrap">
+<div class="scena" id="scena">
+<div class="neve" id="neve" style="position:absolute;inset:0;pointer-events:none"></div>
+<svg viewBox="0 0 520 360" role="img" aria-label="La casa di Babbo Natale di notte: le luci, il computer, la stampante, il router e la slitta si accendono passo dopo passo">
+<defs>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06140f"/><stop offset="1" stop-color="#14473a"/></linearGradient>
+<linearGradient id="tetto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset="1" stop-color="#a51f2a"/></linearGradient>
+<linearGradient id="muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a3c"/><stop offset="1" stop-color="#6b4029"/></linearGradient>
+<radialGradient id="aur" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#5fd38d" stop-opacity=".55"/><stop offset="1" stop-color="#5fd38d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="520" height="360" fill="url(#cielo)"/>
+<ellipse class="acc" data-da="13" cx="260" cy="0" rx="300" ry="150" fill="url(#aur)"/>
+<circle cx="440" cy="60" r="26" fill="#fdf3c4"/><circle cx="452" cy="52" r="24" fill="#0a2018"/>
+<path d="M0 260 Q130 220 260 250 T520 240 V360 H0Z" fill="#cfe3f5"/>
+<path d="M0 290 Q160 260 300 285 T520 280 V360 H0Z" fill="#e8f4ff"/>
+<!-- alberi -->
+<g fill="#0f4a35"><polygon points="30,270 55,200 80,270"/><polygon points="460,262 485,190 510,262"/></g>
+<g fill="#e8f4ff" opacity=".8"><polygon points="44,232 55,200 66,232"/><polygon points="474,224 485,190 496,224"/></g>
+<!-- casa -->
+<rect x="120" y="170" width="200" height="130" fill="url(#muro)"/>
+<polygon points="102,174 220,92 338,174" fill="url(#tetto)"/>
+<path d="M102 174 Q220 156 338 174" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/>
+<rect x="262" y="104" width="24" height="44" fill="#6b4029"/><rect x="258" y="100" width="32" height="10" fill="#fff"/>
+<g class="acc" data-da="15"><circle cx="276" cy="86" r="8" fill="#cfd8e3" opacity=".7"/><circle cx="286" cy="70" r="11" fill="#cfd8e3" opacity=".5"/></g>
+<rect x="196" y="230" width="46" height="70" rx="4" fill="#3b2416"/><circle cx="234" cy="266" r="3" fill="#ffd166"/>
+<!-- finestre: si accendono nel capitolo hardware -->
+<rect x="140" y="196" width="40" height="34" rx="3" fill="#2a1a10"/><rect class="acc" data-da="1" x="140" y="196" width="40" height="34" rx="3" fill="#ffd166"/><path d="M160 196v34M140 213h40" stroke="#6b4029" stroke-width="3"/>
+<rect x="260" y="196" width="40" height="34" rx="3" fill="#2a1a10"/><rect class="acc" data-da="2" x="260" y="196" width="40" height="34" rx="3" fill="#ffd166"/><path d="M280 196v34M260 213h40" stroke="#6b4029" stroke-width="3"/>
+<!-- lucine sul tetto -->
+<g class="acc" data-da="4">
+<circle cx="130" cy="170" r="4" fill="#e23b3b"/><circle cx="160" cy="164" r="4" fill="#5fd38d"/><circle cx="190" cy="160" r="4" fill="#ffd166"/><circle cx="220" cy="158" r="4" fill="#5aa8ff"/><circle cx="250" cy="160" r="4" fill="#e23b3b"/><circle cx="280" cy="164" r="4" fill="#5fd38d"/><circle cx="310" cy="170" r="4" fill="#ffd166"/>
+</g>
+<!-- computer dell'officina -->
+<g transform="translate(20,296)">
+<rect x="0" y="0" width="74" height="48" rx="6" fill="#e8f4ff"/><rect x="5" y="5" width="64" height="38" rx="3" fill="#0a2018"/>
+<rect class="acc" data-da="3" x="5" y="5" width="64" height="38" rx="3" fill="#5aa8ff"/>
+<text class="acc" data-da="5" x="37" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Figtree">LISTA OK</text>
+<rect x="30" y="48" width="14" height="6" fill="#e8f4ff"/>
+</g>
+<!-- stampante dei biglietti -->
+<g transform="translate(104,312)">
+<rect x="0" y="0" width="58" height="30" rx="6" fill="#cfd8e3"/><rect x="8" y="-4" width="42" height="6" fill="#9aa7b5"/>
+<rect class="acc pop" data-da="6" x="12" y="-26" width="34" height="24" fill="#fff"/><path class="acc" data-da="6" d="M17 -18h24M17 -11h18" stroke="#e23b3b" stroke-width="2"/>
+<circle class="acc" data-da="6" cx="49" cy="20" r="3" fill="#5fd38d"/>
+</g>
+<!-- regali impacchettati (algoritmo) -->
+<g class="acc pop" data-da="7" transform="translate(178,318)"><rect width="26" height="22" fill="#e23b3b"/><rect x="11" width="4" height="22" fill="#ffd166"/><rect x="30" y="4" width="20" height="18" fill="#5aa8ff"/><rect x="38" y="4" width="4" height="18" fill="#fff"/></g>
+<!-- router -->
+<g transform="translate(360,300)">
+<rect x="0" y="0" width="100" height="38" rx="10" fill="#1d4a3d"/><path d="M20 0 L12 -26 M80 0 L88 -26" stroke="#1d4a3d" stroke-width="5" stroke-linecap="round"/>
+<circle cx="24" cy="19" r="6" fill="#5a1d22"/><circle cx="44" cy="19" r="6" fill="#0a2018"/><circle cx="64" cy="19" r="6" fill="#0a2018"/><circle cx="84" cy="19" r="6" fill="#0a2018"/>
+<circle class="acc" data-da="9" cx="24" cy="19" r="6" fill="#5fd38d"/><circle class="acc" data-da="10" cx="44" cy="19" r="6" fill="#5fd38d"/><circle class="acc" data-da="11" cx="64" cy="19" r="6" fill="#5fd38d"/><circle class="acc" data-da="12" cx="84" cy="19" r="6" fill="#5fd38d"/>
+<g class="acc" data-da="12" stroke="#5fd38d" stroke-width="3" fill="none" stroke-linecap="round"><path d="M92 -34 a14 14 0 0 1 0 20"/><path d="M100 -42 a26 26 0 0 1 0 36"/></g>
+</g>
+<!-- busta (pacchetti) -->
+<g class="acc pop" data-da="13" transform="translate(392,240)"><rect width="40" height="26" rx="3" fill="#ffd166"/><path d="M0 0 L20 14 L40 0" stroke="#7a5a10" stroke-width="2" fill="none"/></g>
+<!-- schermo con nota musicale (licenze) -->
+<g class="acc pop" data-da="14" transform="translate(410,170)"><rect width="70" height="48" rx="6" fill="#e8f4ff"/><rect x="5" y="5" width="60" height="38" rx="3" fill="#e23b3b"/><path d="M30 34 V16 L46 12 V30" stroke="#fff" stroke-width="3" fill="none"/><circle cx="27" cy="34" r="4" fill="#fff"/><circle cx="43" cy="30" r="4" fill="#fff"/></g>
+<!-- slitta e renna -->
+<g id="slitta" class="acc" data-da="14">
+<g transform="translate(330,250)">
+<path d="M0 30 h80 q12 0 14 -10" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M6 0 h60 q14 0 14 14 v12 h-74z" fill="#e23b3b"/>
+<circle cx="30" cy="-8" r="10" fill="#f2c9a5"/><path d="M20 -10 q10 -18 20 0z" fill="#e23b3b"/><circle cx="40" cy="-18" r="3" fill="#fff"/>
+<rect x="34" y="-4" width="10" height="10" fill="#ffd166"/>
+<g transform="translate(108,4)"><ellipse cx="18" cy="12" rx="20" ry="10" fill="#8a5a3c"/><circle cx="38" cy="2" r="7" fill="#8a5a3c"/><circle cx="44" cy="2" r="3" fill="#e23b3b"/><path d="M34 -4 l-4 -10 M38 -4 l4 -10" stroke="#6b4029" stroke-width="2"/><path d="M6 20 v10 M28 20 v10" stroke="#6b4029" stroke-width="3"/></g>
+<path d="M94 14 h14" stroke="#ffd166" stroke-width="2"/>
+</g>
+</g>
+</svg>
+<div class="elfo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="18" fill="#f2c9a5"/><path d="M12 30 Q32 -6 52 30z" fill="#1f6b45"/><circle cx="52" cy="30" r="5" fill="#fff"/><circle cx="25" cy="38" r="2.5" fill="#0c2a22"/><circle cx="39" cy="38" r="2.5" fill="#0c2a22"/><path d="M26 46 q6 5 12 0" stroke="#0c2a22" stroke-width="2" fill="none"/><path d="M14 38 l-6 -4 M50 38 l6 -4" stroke="#f2c9a5" stroke-width="4"/></svg><p id="parla" aria-live="polite">Ciao, sono Bit, l'elfo tecnico. Stanotte è saltato tutto: aiutatemi!</p></div>
+</div>
+
+<div>
+<div class="stelle" id="stelle" aria-hidden="true"></div>
+<div class="carta" id="carta" aria-live="polite"></div>
+<p class="nota">Si gioca a squadre, su un Chromebook per squadra o al proiettore. Si passa all'enigma successivo solo con la risposta giusta. «Ricomincia» azzera la partita. Nessun dato viene inviato.</p>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+if(!/github\.io$/.test(location.hostname)) $('torna').hidden=true;
+$('neve').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${7+(i%6)}s;animation-delay:-${(i*1.7)%9}s;width:${3+(i%3)}px;height:${3+(i%3)}px"></i>`).join('');
+const T='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const tab5=`<details><summary>Tabella dei 5 bit</summary><div class="tab5">${[...T].map((c,i)=>`<span>${c} ${(i+1).toString(2).padStart(5,'0')}</span>`).join('')}<span>spazio 00000</span></div></details>`;
+const norm=s=>s.trim().toUpperCase().replace(/\s+/g,'');
+
+/* Gli enigmi: tipo scelta (prima opzione giusta, mescolate), testo, classifica, ordina */
+const E=[
+{cap:'Capitolo 1 · Il computer dell\'officina',tit:'Il cervello spento',elfo:'Il computer dell\'officina non ragiona più! Prima dobbiamo capire quale pezzo si è fermato.',
+ q:'Il computer non esegue più nessuna istruzione dei programmi. Quale componente si occupa proprio di eseguirle?',tipo:'scelta',
+ ops:[['La CPU (processore)',''],['La RAM','La RAM tiene i dati, ma non esegue le istruzioni.'],['L\'SSD','L\'SSD conserva i file anche da spento, non esegue istruzioni.'],['L\'alimentatore','L\'alimentatore dà la corrente, non esegue istruzioni.']],
+ aiuto:'È il «cervello» del computer: contiene ALU e unità di controllo.',ok:'Sì, la CPU! Si accende la prima luce in officina.'},
+{cap:'Capitolo 1 · Il computer dell\'officina',tit:'La lista perduta',elfo:'Ieri sera un elfo stava scrivendo la lista dei regali e… è saltata la corrente.',
+ q:'Al riavvio la lista non salvata è sparita. In quale memoria si trovava mentre l\'elfo la scriveva?',tipo:'scelta',
+ ops:[['Nella RAM, che si svuota quando manca la corrente',''],['Nell\'SSD','No: l\'SSD conserva i dati anche da spento, la lista sarebbe ancora lì.'],['Nella ROM','La ROM contiene programmi fissi, come il BIOS.'],['Nella scheda video','La scheda video si occupa delle immagini sullo schermo.']],
+ aiuto:'Una memoria volatile perde i dati senza corrente.',ok:'Esatto: la RAM è volatile. Da oggi gli elfi salvano spesso!'},
+{cap:'Capitolo 1 · Il computer dell\'officina',tit:'Riaccendiamo lo schermo',elfo:'Per far ripartire il computer devo ricollegare le periferiche giuste. Mi aiutate a dividerle?',
+ q:'Per ogni periferica scegli se è di input, di output o di input e output.',tipo:'classifica',cat:['Input','Output','Input e output'],
+ items:[['Tastiera',0],['Stampante',1],['Microfono',0],['Touchscreen',2],['Casse',1]],
+ aiuto:'Input: i dati entrano nel computer. Output: escono verso di noi. Il touchscreen fa tutte e due le cose.',ok:'Perfetto! Lo schermo dell\'officina si riaccende.'},
+{cap:'Capitolo 1 · Il computer dell\'officina',tit:'Quanto pesa un nome?',elfo:'Il computer è ripartito. Adesso devo capire quanto spazio serve per i nomi dei bambini.',
+ q:'Ogni lettera di un nome occupa 1 byte. Il nome LUCA ha 4 lettere: quanti bit occupa?',tipo:'testo',accetta:['32'],ph:'Scrivi un numero',
+ aiuto:'1 byte = 8 bit.',ok:'32 bit: 4 byte × 8 bit. Le lucine sul tetto si accendono!'},
+{cap:'Capitolo 2 · I programmi degli elfi',tit:'Chi comanda il computer?',elfo:'L\'hardware funziona. Ora il problema è il software: qualcosa non parte.',
+ q:'Sul computer dell\'officina ci sono questi programmi. Quale è il sistema operativo?',tipo:'scelta',
+ ops:[['Windows',''],['Google Chrome','Chrome è un browser: un software applicativo.'],['Fogli Google','Fogli è un software applicativo per i calcoli.'],['Il gioco «Pacchi Veloci»','Un gioco è un software applicativo.']],
+ aiuto:'Il sistema operativo gestisce l\'hardware e fa funzionare tutti gli altri programmi.',ok:'Giusto, Windows! Sul monitor compare «LISTA OK».'},
+{cap:'Capitolo 2 · I programmi degli elfi',tit:'La stampante dei biglietti',elfo:'Abbiamo comprato una stampante nuova per i biglietti dei regali, ma il computer non la riconosce.',
+ q:'Che cosa bisogna installare perché il sistema operativo sappia usare la nuova stampante?',tipo:'scelta',
+ ops:[['Il driver della stampante',''],['Un antivirus','L\'antivirus protegge dai malware, non fa funzionare le periferiche.'],['Un nuovo BIOS','Il BIOS avvia il computer, non serve per una stampante.'],['Più RAM','La RAM non c\'entra: manca il programma che «traduce» per la stampante.']],
+ aiuto:'È un piccolo programma che spiega al sistema operativo come comunicare con una periferica.',ok:'Il driver! La stampante sforna il primo biglietto.'},
+{cap:'Capitolo 2 · I programmi degli elfi',tit:'L\'algoritmo del pacchetto',elfo:'Il robot che incarta i regali fa un pasticcio: gli hanno dato i passi in disordine.',
+ q:'Clicca i passi nell\'ordine giusto per scrivere l\'algoritmo che incarta un regalo.',tipo:'ordina',
+ passi:['Metti il regalo nella scatola','Chiudi la scatola','Avvolgi la scatola nella carta','Fissa la carta con il nastro adesivo','Attacca il biglietto con il nome'],
+ aiuto:'Un algoritmo ha passi precisi, in un ordine preciso, e finisce.',ok:'Algoritmo corretto: il robot incarta i primi due regali!'},
+{cap:'Capitolo 2 · I programmi degli elfi',tit:'Il file giusto',elfo:'Nella cartella «Natale» ci sono quattro file. Babbo Natale vuole il foglio di calcolo con i conti dei regali.',
+ q:'Quale di questi file è un foglio di calcolo?',tipo:'scelta',cls:'mono',
+ ops:[['conti_regali.xlsx',''],['letterina.pdf','.pdf è un documento da leggere e stampare.'],['mappa_consegne.png','.png è un\'immagine.'],['canzone_auguri.mp3','.mp3 è un file audio.']],
+ aiuto:'Guarda l\'estensione, le lettere dopo il punto.',ok:'Sì, .xlsx è un foglio di calcolo. I conti tornano!'},
+{cap:'Capitolo 3 · Il Polo Nord in rete',tit:'Il messaggio dell\'elfo',elfo:'Il computer funziona, ma il Polo Nord è ancora scollegato da Internet. Prima del guasto un collega mi ha mandato un messaggio con il filo.',
+ q:'Decifra il messaggio scritto nel codice a 5 bit.',tipo:'testo',extra:'<p class="bit">10011 01100 01001 10100 10100 00001</p>'+tab5,accetta:['SLITTA'],ph:'Scrivi la parola',
+ aiuto:'Cerca ogni gruppo di 5 bit nella tabella: 10011 è la S.',ok:'SLITTA! Si accende la prima luce del router.'},
+{cap:'Capitolo 3 · Il Polo Nord in rete',tit:'L\'apparato mancante',elfo:'I computer dell\'officina sono collegati tra loro con lo switch, ma manca il pezzo che porta tutto verso Internet.',
+ q:'Quale apparato collega la rete dell\'officina a Internet?',tipo:'scelta',
+ ops:[['Il router',''],['Lo switch','Lo switch collega i dispositivi della stessa rete, non porta a Internet.'],['La scheda di rete','La scheda di rete è dentro ogni computer.'],['Un cavo più lungo','Il cavo è il mezzo trasmissivo: serve un apparato che colleghi reti diverse.']],
+ aiuto:'È l\'apparato che collega reti diverse.',ok:'Il router! Seconda luce accesa.'},
+{cap:'Capitolo 3 · Il Polo Nord in rete',tit:'L\'indirizzo del Polo Nord',elfo:'Ora il router ha bisogno di un indirizzo IP. Gli elfi ne hanno scritti quattro, ma solo uno è valido.',
+ q:'Quale di questi è un indirizzo IPv4 valido?',tipo:'scelta',cls:'mono',
+ ops:[['10.12.0.25',''],['24.12.2026.1','2026 è troppo grande: ogni numero va da 0 a 255.'],['192.168.256.1','256 è troppo grande: al massimo 255.'],['25.12.0','Ci sono solo 3 numeri: ne servono 4.']],
+ aiuto:'4 numeri separati da 3 punti, ognuno da 0 a 255.',ok:'Valido! Terza luce del router accesa.'},
+{cap:'Capitolo 3 · Il Polo Nord in rete',tit:'La rubrica degli elfi',elfo:'Attenzione: qualcuno ha infilato nomi falsi nella rubrica DNS per rubare la lista dei regali!',
+ q:'Babbo Natale deve collegarsi a <b>slitta.polonord</b>. Usa la rubrica DNS e scrivi l\'indirizzo IP giusto.',tipo:'testo',ph:'Scrivi l\'indirizzo IP',
+ extra:'<div class="scroll"><table><thead><tr><th>Nome</th><th>Indirizzo IP</th></tr></thead><tbody><tr><td>regali.polonord</td><td class="mono">10.12.0.4</td></tr><tr><td>sliita.polonord</td><td class="mono">66.6.13.13</td></tr><tr><td>renne.polonord</td><td class="mono">10.12.0.8</td></tr><tr><td>slitta.polonord</td><td class="mono">10.12.0.25</td></tr><tr><td>s1itta.polonord</td><td class="mono">66.6.13.14</td></tr></tbody></table></div>',
+ accetta:['10.12.0.25'],trappole:{'66.6.13.13':'Trappola! Quello è il server dei ladri di regali: rileggi il nome lettera per lettera.','66.6.13.14':'Trappola! In «s1itta» c\'è un 1 al posto della l. Così funziona il phishing.'},
+ aiuto:'Leggi i nomi lettera per lettera: due sono falsi.',ok:'Il router è online! Avete evitato il phishing.'},
+{cap:'Capitolo 3 · Il Polo Nord in rete',tit:'La letterina a pacchetti',elfo:'È arrivata la prima letterina via Internet! Però i pacchetti sono in disordine.',
+ q:'Rimetti in ordine i pacchetti con il loro numero: che cosa desidera il bambino?',tipo:'testo',ph:'Scrivi la parola ricomposta',
+ extra:'<div class="pacchi">'+[[4,'L'],[1,'T'],[6,'T'],[3,'B'],[2,'A'],[5,'E']].map(([n,c])=>`<div class="pacco"><small>DA 10.0.7.3</small><b>${c}</b><small>${n} di 6</small></div>`).join('')+'</div>',
+ accetta:['TABLET'],aiuto:'Parti dal pacchetto «1 di 6».',ok:'Un TABLET! Nel cielo compare l\'aurora boreale.'},
+{cap:'Capitolo 4 · Gli auguri al mondo',tit:'La musica del video',elfo:'Tutto funziona! Prima di partire, Babbo Natale vuole pubblicare un video di auguri con una musica di sottofondo.',
+ q:'Quale musica possono usare gli elfi senza violare il diritto d\'autore?',tipo:'scelta',
+ ops:[['Un brano con licenza Creative Commons che permette di riutilizzarlo citando l\'autore',''],['Una canzone famosa scaricata da YouTube','È protetta dal diritto d\'autore: scaricarla non dà il permesso di riusarla.'],['Una canzone famosa, scrivendo «non possiedo i diritti»','Quella frase non vale niente: il permesso lo dà solo l\'autore.'],['Un pezzo copiato dal video di un amico su TikTok','Anche il video di un amico è protetto: serve il suo permesso.']],
+ aiuto:'Serve il permesso dell\'autore, cioè una licenza che consenta il riutilizzo.',ok:'Creative Commons, rispettando le condizioni. Il video è pronto!'},
+{cap:'Capitolo 4 · Gli auguri al mondo',tit:'Il programma per il video',elfo:'Ultimo passo! Per montare il video serve un programma gratuito che gli elfi possano anche modificare e migliorare.',
+ q:'Quale tipo di software scelgono?',tipo:'scelta',
+ ops:[['Un software open source: codice aperto, si può studiare, modificare e condividere',''],['Un freeware: gratis, ma con il codice chiuso','Gratis sì, ma il codice è segreto: non si può modificare.'],['Un programma a pagamento craccato','È illegale e spesso contiene malware.'],['La versione di prova di un programma a pagamento','Scade dopo qualche giorno e non si può modificare.']],
+ aiuto:'Gratis non vuol dire libero: quale licenza permette di modificare il codice?',ok:'Open source! La slitta è pronta a partire…'}
+];
+
+let st={i:-1,risolti:0,t:0},t0=null,timer=null;
+try{const s=JSON.parse(localStorage.getItem('bn-offline')||'null');if(s&&s.i<=E.length)st=s}catch(e){}
+const salva=()=>{try{localStorage.setItem('bn-offline',JSON.stringify(st))}catch(e){}};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const tick=()=>{st.t=Math.floor((Date.now()-t0)/1000);$('crono').textContent=fmt(st.t)};
+const avvia=()=>{if(timer)return;t0=Date.now()-st.t*1000;timer=setInterval(()=>{tick();salva()},1000)};
+const ferma=()=>{clearInterval(timer);timer=null};
+
+function scena(anim){
+  document.querySelectorAll('.acc').forEach(el=>{const on=st.risolti>=+el.dataset.da;
+    if(on&&!el.classList.contains('on')&&anim&&el.classList.contains('pop')){el.classList.remove('on');void el.getBBox;}
+    el.classList.toggle('on',on)});
+  $('stelle').innerHTML=E.map((_,k)=>`<i class="${k<st.risolti?'on':k===st.i?'cur':''}"></i>`).join('');
+}
+const mix=(a,seed)=>{a=a.map((x,k)=>[x,k]);let s=seed;for(let k=a.length-1;k>0;k--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function mostra(){
+  const c=$('carta');scena(false);$('crono').textContent=fmt(st.t);
+  if(st.i<0){
+    c.innerHTML=`<div class="inizio"><p class="cap">15 enigmi · hardware, software, reti, licenze</p><h2>Babbo Natale è offline!</h2><p>Stanotte un guasto ha spento il Polo Nord: computer fermi, programmi in tilt, niente Internet. Senza di voi niente consegne!</p><p>Risolvete gli enigmi uno dopo l'altro: ogni risposta giusta riaccende un pezzo del Polo Nord.</p><div class="azioni" style="justify-content:center"><button id="via">Iniziamo!</button></div></div>`;
+    $('parla').textContent='Ciao, sono Bit, l\'elfo tecnico. Stanotte è saltato tutto: aiutatemi!';
+    $('via').onclick=()=>{st.i=0;salva();avvia();mostra()};return;
+  }
+  if(st.i>=E.length){
+    ferma();$('parla').textContent='Ce l\'avete fatta! Babbo Natale parte in orario. Grazie, squadra!';
+    c.innerHTML=`<div class="fine"><p class="cap">Missione compiuta</p><h2>Babbo Natale è di nuovo online!</h2><p>Il vostro tempo:</p><p class="t">${fmt(st.t)}</p><p>Buone vacanze dagli elfi del Polo Nord!</p><div class="azioni" style="justify-content:center"><button class="sec" id="reset">Nuova partita</button></div></div>`;
+    $('reset').onclick=reset;setTimeout(()=>$('slitta').classList.add('vola'),300);return;
+  }
+  avvia();
+  const e=E[st.i];$('parla').textContent=e.elfo;
+  let corpo='';
+  if(e.tipo==='scelta') corpo=`<div class="ops">${mix(e.ops,st.i*13+5).map(([o,k])=>`<button class="${e.cls||''}" data-k="${k}">${o[0]}</button>`).join('')}</div>`;
+  if(e.tipo==='testo') corpo=(e.extra||'')+`<div class="riga"><label for="ris" class="sr">Risposta</label><input id="ris" autocomplete="off" placeholder="${e.ph}"><button id="prova">Prova</button></div>`;
+  if(e.tipo==='classifica') corpo=`<div class="cls">${e.items.map(([n],k)=>`<div id="c${k}"><span>${n}</span><label class="sr" for="s${k}">${n}</label><select id="s${k}"><option value="">Scegli…</option>${e.cat.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select></div>`).join('')}</div><div class="azioni"><button id="prova">Controlla</button></div>`;
+  if(e.tipo==='ordina') corpo=`<div class="ord" id="ord">${mix(e.passi,st.i*7+1).map(([p,k])=>`<button data-k="${k}">${p}</button>`).join('')}</div><div class="azioni"><button class="sec" id="azzera">Ricomincia l'ordine</button></div>`;
+  c.innerHTML=`<p class="cap">${e.cap} · enigma ${st.i+1} di ${E.length}</p><h2>${e.tit}</h2><p class="q">${e.q}</p>${corpo}<p class="fb" id="fb"></p><p class="aiuto" id="aiuto" hidden>${e.aiuto}</p><div class="azioni"><button class="sec" id="btnAiuto">Aiuto</button><button id="avanti" hidden>Avanti →</button><button class="sec" id="reset">Ricomincia</button></div>`;
+  $('btnAiuto').onclick=()=>$('aiuto').hidden=false;
+  $('reset').onclick=reset;
+  $('avanti').onclick=()=>{st.i++;salva();mostra();window.scrollTo({top:0,behavior:'smooth'})};
+  const giusto=()=>{if(st.risolti<st.i+1)st.risolti=st.i+1;salva();const f=$('fb');f.className='fb ok';f.textContent=e.ok;scena(true);
+    c.querySelectorAll('button[data-k],select,input,#prova,#azzera').forEach(x=>x.disabled=true);$('avanti').hidden=false;$('avanti').focus()};
+  const sbagliato=m=>{const f=$('fb');f.className='fb ko';f.textContent=m;c.classList.remove('scuoti');void c.offsetWidth;c.classList.add('scuoti')};
+  if(e.tipo==='scelta') c.querySelector('.ops').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;
+    if(b.dataset.k==='0'){b.classList.add('si');giusto()}else{b.classList.add('no');b.disabled=true;sbagliato('Non ancora. '+e.ops[b.dataset.k][1])}});
+  if(e.tipo==='testo'){const ver=()=>{const v=$('ris').value.trim();
+    if(e.accetta.some(a=>norm(a)===norm(v)))giusto();else if(e.trappole&&e.trappole[v])sbagliato(e.trappole[v]);else sbagliato(v?'Non ancora, riprovate!':'Scrivete una risposta.')};
+    $('prova').onclick=ver;$('ris').addEventListener('keydown',ev=>{if(ev.key==='Enter')ver()});$('ris').focus()}
+  if(e.tipo==='classifica') $('prova').onclick=()=>{let err=0;e.items.forEach(([,g],k)=>{const ok=$('s'+k).value===String(g);$('c'+k).classList.toggle('no',!ok);if(!ok)err++});
+    err?sbagliato(`${err} ${err===1?'periferica è':'periferiche sono'} al posto sbagliato (bordo rosso). Riprovate!`):giusto()};
+  if(e.tipo==='ordina'){let pos=0;const ord=$('ord');
+    ord.addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;
+      if(+b.dataset.k===pos){b.disabled=true;b.innerHTML=`<b>${pos+1}</b>`+b.textContent;pos++;if(pos===e.passi.length)giusto()}
+      else sbagliato('Quel passo non viene adesso. Pensate a che cosa deve succedere prima.')});
+    $('azzera').onclick=()=>mostra()}
+}
+function reset(){ferma();st={i:-1,risolti:0,t:0};salva();$('slitta').classList.remove('vola');mostra();window.scrollTo(0,0)}
+mostra();
+}
+</script>
+</body>
+</html>
